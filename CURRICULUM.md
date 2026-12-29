@@ -2,7 +2,7 @@
 
 This document is the single source of truth for the `rs-curriculum` learning path. It defines the chapter sequence, chapter-level learning outcomes, subchapter identifiers, and the scope of each subchapter.
 
-Theory, examples, framework explanations, and implementation instructions live in the chapter directories. Chapter `README.md` files navigate that material. They do not restate this curriculum.
+Theory, examples, project explanations, and implementation instructions live in the chapter directories. Chapter `README.md` files navigate that material. They do not restate this curriculum.
 
 Learning outcomes are defined at chapter level only.
 
@@ -46,7 +46,7 @@ Learning outcomes are defined at chapter level only.
 
 | ID | Subchapter | Scope |
 |---|---|---|
-| 00.01 | Rust ecosystem | Rust history, philosophy, use cases, and how Rust relates to C, C++, Go, and Python. |
+| 00.01 | Rust ecosystem | Rust history, philosophy, use cases. |
 | 00.02 | Toolchain | rustup installation and updates, components, targets, `rust-toolchain.toml`, stable/beta/nightly, editions, MSRV, and `rust-version`. |
 | 00.03 | Cargo | Cargo versus rustc, packages, crates, dependencies, `Cargo.toml`, `Cargo.lock`, and crates.io as a consumer. |
 | 00.04 | Project structure | Source layout, binaries, libraries, examples, tests, modules overview, and workspaces overview. |
@@ -275,7 +275,7 @@ Streams are introduced here and deepened in Chapter 10.
 
 - Represent and process batch and streaming data in Rust.
 - Use Arrow, Polars, Parquet, CSV, and database interfaces for real workloads.
-- Integrate external APIs and Python where the architecture requires it.
+- Integrate external APIs where the architecture requires it.
 - Design connectors, validation, and execution around data quality and performance.
 
 This chapter covers ecosystem and product concerns. Language topics already taught earlier are applied here rather than retaught.

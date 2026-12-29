@@ -31,7 +31,7 @@ This curriculum is intended for individual self-learners who want to develop sub
 
 It is suitable for developers who already have programming experience and are willing to invest in understanding the language deeply.
 
-Prior experience with another programming language is expected. Familiarity with Python, SQL, data processing, or backend development can be useful, but is not required.
+Prior experience with another programming language is expected. Familiarity with other programming languages, SQL, data processing, or backend development can be useful, but is not required.
 
 The curriculum assumes no prior Rust knowledge.
 
@@ -52,14 +52,14 @@ Not every theoretical topic requires a corresponding project change. Further det
 
 The curriculum is accompanied by a separate software project: [`rs-runframe`](https://github.com/romanmurzac/rs-runframe), a general-purpose data processing and execution framework.
 
-The framework is designed to support the definition, execution, orchestration, and monitoring of workloads across different data sources, processing engines, and destinations.
+The project is designed to support the definition, execution, orchestration, and monitoring of workloads across different data sources, processing engines, and destinations.
 
-Its scope includes data processing, computation, integrations, and other executable tasks. The framework evolves progressively alongside the curriculum. Each meaningful implementation milestone is associated with a version tag that the learning material can reference.
+Its scope includes data processing, computation, integrations, and other executable tasks. The project evolves progressively alongside the curriculum. Each meaningful implementation milestone is associated with a version tag that the learning material can reference.
 
 The two repositories have separate responsibilities:
 
 - This repository owns the curriculum, explanations, examples, and implementation instructions.
-- The project repository owns the framework source code, tests, architecture, and implementation documentation.
+- The project repository owns the source code, tests, architecture, and implementation documentation.
 
 ## Curriculum structure
 
@@ -102,7 +102,7 @@ The repository separates the curriculum definition, learning methodology, projec
 1. Follow the chapters in their intended order.
 2. Study the theoretical material before moving to practical application.
 3. Run and experiment with the provided examples.
-4. Read the relevant framework implementation explanations, when present.
+4. Read the relevant project explanations, when present.
 5. Implement the assigned project changes independently, when present.
 6. Struggle to make it work, then make it work.
 7. Validate the implementation against the specified requirements and acceptance criteria.

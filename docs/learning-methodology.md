@@ -55,7 +55,7 @@ Theory explains the language itself: what the concept is, how it works, what the
 
 Theory stays specific to the subchapter. Chapter-level learning outcomes live only in `CURRICULUM.md`.
 
-A theory page may omit a section when it genuinely does not apply, such as a Python comparison that would not clarify the Rust difference.
+A theory page may omit a section when it genuinely does not apply.
 
 ## Examples
 
@@ -67,7 +67,7 @@ Where applicable, a subchapter includes three kinds of examples:
 
 - **Minimal:** one language feature.
 - **Progressive:** the concept combined with material already learned.
-- **Engineering:** a realistic use case that may resemble framework ideas, without requiring the learner to understand project code first.
+- **Engineering:** a realistic use case that may resemble project ideas, without requiring the learner to understand project code first.
 
 ## Explanations
 
