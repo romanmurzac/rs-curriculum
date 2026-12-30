@@ -65,6 +65,6 @@ A missing resulting tag means the subchapter does not change the project.
 
 ## Starting point
 
-Chapter 00 begins from `rs-runframe` `v0.1.0`, a clean initialized runnable project.
+Chapter 00 begins from the untagged `rs-runframe` repository. Its setup work produces `v0.8.0`, a clean initialized runnable project.
 
-Later chapters continue from the latest project state produced by earlier implementation work. The exact tags are recorded when each chapter is authored.
+Later chapters continue from the latest project state produced by earlier implementation work. Chapter 01 starts from `v0.8.0`. The exact tags are recorded when each chapter is authored.

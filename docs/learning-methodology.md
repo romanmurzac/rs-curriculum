@@ -69,6 +69,8 @@ Where applicable, a subchapter includes three kinds of examples:
 - **Progressive:** the concept combined with material already learned.
 - **Engineering:** a realistic use case that may resemble project ideas, without requiring the learner to understand project code first.
 
+Example files are named `01-minimal`, `02-progressive`, and `03-engineering`, with the extension required by the example.
+
 ## Explanations
 
 Explanations are used only when existing `rs-runframe` code is relevant.

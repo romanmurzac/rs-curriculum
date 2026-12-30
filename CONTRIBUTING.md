@@ -43,6 +43,7 @@ Project source changes belong in [`rs-runframe`](https://github.com/romanmurzac/
 - Create `project-implementation.md` only when the learner must change the project.
 - Do not create empty optional project files.
 - Keep examples small, focused, and independent of the project solution.
+- Name example files `01-minimal`, `02-progressive`, and `03-engineering` so they sort in study order.
 - Cite sources according to the references policy, preferably with specific sections.
 - Keep learning outcomes at chapter level only, in `CURRICULUM.md`.
 - Record project skips and tags in the chapter `project-mapping.md`.
