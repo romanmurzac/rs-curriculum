@@ -42,7 +42,7 @@ Learning outcomes are defined at chapter level only.
 - Create, build, test, and document a Cargo package.
 - Use the standard local development tools and workflow.
 
-**Project note:** Chapter 00 starts from `rs-runframe` `v0.1.0`, a clean initialized runnable workspace.
+**Project note:** Chapter 00 produces `rs-runframe` `v0.8.0`, a clean initialized runnable workspace. Chapter 01 starts from that tag.
 
 | ID | Subchapter | Scope |
 |---|---|---|
@@ -310,8 +310,9 @@ This chapter covers ecosystem and product concerns. Language topics already taug
 - Manage configuration, dependencies, security, and compatibility.
 - Operate a Rust service with reproducible builds and quality gates.
 - Document and evolve a production codebase.
+- Publish a library crate to crates.io.
 
-Publishing to crates.io is optional professional knowledge. It is not a project requirement.
+Publishing is part of the curriculum. It is not an `rs-runframe` requirement.
 
 | ID | Subchapter | Scope |
 |---|---|---|
@@ -330,6 +331,7 @@ Publishing to crates.io is optional professional knowledge. It is not a project 
 | 09.13 | Performance engineering | Benchmark-driven optimization and regression detection. |
 | 09.14 | Production operations | Graceful shutdown, resource limits, and health checks. |
 | 09.15 | Cross-platform delivery | Targets, cross-compilation, and packaging. |
+| 09.16 | Publishing crates | crates.io accounts and tokens, package metadata, `cargo package`, `cargo publish`, versioning a published crate, yanking, and docs.rs. |
 
 ---
 

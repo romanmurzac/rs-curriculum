@@ -145,6 +145,12 @@ Each `examples/` directory uses the same three example types, as applicable:
 - Progressive: the concept combined with previously learned material
 - Engineering: a realistic use case that may resemble project ideas, without requiring the learner to understand project code first
 
+Example files use numbered names so they sort in study order:
+
+- `01-minimal.*`
+- `02-progressive.*`
+- `03-engineering.*`
+
 Example files stay small, focused, and independently understandable. They contain no project solution code.
 
 Each example is a runnable Rust program or a clearly marked snippet with the command needed to run it.

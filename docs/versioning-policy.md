@@ -26,7 +26,7 @@ Examples:
 
 | Tag | Meaning |
 |---|---|
-| `v0.1.0` | Initial clean, initialized, runnable project for Chapter 00 |
+| `v0.8.0` | Chapter 00, subchapter 00.08 result: first initialized runnable project |
 | `v1.1.0` | Chapter 01, subchapter 01 result, if that subchapter changes the project |
 | `v1.1.1` | Meaningful checkpoint within that same subchapter |
 | `v3.3.0` | Chapter 03, subchapter 03.03 result, if that subchapter changes the project |
@@ -35,7 +35,7 @@ The minor number follows the subchapter number. It is not a sequential release c
 
 ## Chapter rules
 
-- Chapter 00 starts from `v0.1.0`. Later `v0.x.x` tags are created only when a Chapter 00 subchapter actually changes the project.
+- Chapter 00 starts from the untagged `rs-runframe` repository and produces `v0.8.0` when 00.08 completes the first initialized runnable project. Later `v0.x.x` tags are created only when a Chapter 00 subchapter actually changes that project.
 - Chapter 01 onward uses `v1.x.x`, `v2.x.x`, through `v10.x.x`.
 - Theory-only subchapters receive no tag.
 - If a subchapter does not change the project, no tag is created for it. A later subchapter keeps its own number, so `03.02` can be skipped and `03.03` can still produce `v3.3.0`.
