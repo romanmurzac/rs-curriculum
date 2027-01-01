@@ -1,31 +1,31 @@
 # 00.08 - Implementation
 
-This file is the Implementation step for [00.08 Development workflow](README.md). Study [`theory.md`](theory.md) and [`examples/`](examples/) first. Complete the 00.04 project configuration before this step.
+This file is the Implementation step for [00.08 Development workflow](README.md). Study [`theory.md`](theory.md), [`examples/`](examples/), and [`project-explanation.md`](project-explanation.md) first. Complete 00.07 before this step.
 
 ## Objective and expected behavior
 
-The configured `rs-runframe` workspace passes the local daily loop and is recorded as `v0.8.0`. That tag is the clean initialized runnable baseline for Chapter 01.
+The configured `rs-runframe` package passes the local daily loop and is recorded as `v0.8.0`.
 
 ## Functional requirements
 
-- Continue from the configured workspace created in 00.03 and 00.04.
-- Format the workspace with `cargo fmt`.
+- Start from tag `v0.7.0`.
+- Format the package with `cargo fmt`.
 - Confirm formatting with `cargo fmt --check`.
-- Check the workspace with `cargo check`.
-- Lint the workspace with `cargo clippy`.
-- Run the workspace tests with `cargo test`.
+- Check the package with `cargo check`.
+- Lint the package with `cargo clippy`.
+- Run the package tests with `cargo test`.
 - Build and run the default binary with `cargo run`.
 - Build package documentation with `cargo doc`.
-- Commit the completed setup on the repository history.
+- Commit any remaining daily-loop cleanup.
 - Create the tag `v0.8.0` on that commit.
-- Submit `v0.8.0` to the `rs-runframe` remote so the tagged baseline can be checked out later.
+- Submit `v0.8.0` to the remote.
 
 ## Technical constraints
 
 - Use the daily loop from 00.08.
-- Use rustfmt and Clippy from the pinned toolchain in 00.04.
-- Use the `dev` profile for the daily loop. A release build is optional at this baseline.
-- Keep the repository a clean engineering codebase: no tutorial comments and no curriculum explanations.
+- Use rustfmt and Clippy from the pinned toolchain.
+- Use the `dev` profile for the daily loop. A release build remains available from 00.06.
+- Keep the repository a clean engineering codebase.
 
 ## Quality requirements, tests, and validation
 
@@ -44,21 +44,20 @@ The working tree is clean after the setup commit. `v0.8.0` points at that commit
 
 ## Acceptance criteria
 
-- Format, check, lint, test, run, and documentation commands succeed on the same workspace.
+- Format, check, lint, test, run, and documentation commands succeed on the same package.
 - The setup is committed.
 - Tag `v0.8.0` exists on that commit.
 - `v0.8.0` is submitted to the remote.
-- Checking out `v0.8.0` yields the same initialized runnable workspace.
+- Checking out `v0.8.0` yields the same initialized runnable package.
 
 ## Starting tag and expected resulting tag
 
 - Project repository: [https://github.com/romanmurzac/rs-runframe](https://github.com/romanmurzac/rs-runframe)
-- Starting tag: none. Start from the untagged workspace configured in 00.04.
+- Starting tag: `v0.7.0`
 - Expected resulting tag: `v0.8.0`
 
 ## Restrictions
 
-- The learner chooses remaining names and internal layout that 00.03 and 00.04 left open.
-- Do not copy command transcripts or source files from these instructions. These instructions contain no solution files.
-- Do not add the later `rs-runframe` crate tree.
-- Do not move or rewrite `v0.8.0` after it is published.
+- The learner chooses remaining names and internal layout that earlier steps left open.
+- These instructions state the required result. The learner runs the daily loop and writes any remaining files.
+- This step ends at tag `v0.8.0`.
