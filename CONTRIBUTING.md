@@ -39,14 +39,15 @@ Project source changes belong in [`rs-runframe`](https://github.com/romanmurzac/
 ## Authoring rules
 
 - Follow the chapter and subchapter templates exactly.
-- Create `project-explanation.md` only when existing project code should be explained.
-- Create `project-implementation.md` only when the learner must change the project.
-- Do not create empty optional project files.
+- Create `project-implementation.md` when the subchapter changes the project.
+- Create `project-explanation.md` once a previous project version exists and the current subchapter changes the project.
+- Do not create an empty `project-explanation.md` before a previous project version exists.
+- Record a skip in `project-mapping.md` only when the subchapter cannot introduce anything new to the project.
 - Keep examples small, focused, and independent of the project solution.
 - Name example files `01-minimal`, `02-progressive`, and `03-engineering` so they sort in study order.
 - Cite sources according to the references policy, preferably with specific sections.
 - Keep learning outcomes at chapter level only, in `CURRICULUM.md`.
-- Record project skips and tags in the chapter `project-mapping.md`.
+- Record project changes and tags in the chapter `project-mapping.md`.
 
 ## Changing the curriculum structure
 
@@ -62,7 +63,7 @@ Published `rs-runframe` tags are immutable.
 
 If curriculum instructions point to a tag, that tag must exist and match the documented starting or resulting state.
 
-A theory-only subchapter does not create a project tag.
+A project-changing subchapter creates at least one project tag. It can create several tags when the lesson needs more than one checkpoint.
 
 ## Review checklist
 

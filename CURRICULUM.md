@@ -13,7 +13,7 @@ Learning outcomes are defined at chapter level only.
 - Each chapter lists its learning outcomes and subchapters.
 - A subchapter description names the topics that belong there. It is not the lesson.
 - Stable Rust is the default. Nightly-only topics are marked when they appear.
-- The practice project is [`rs-runframe`](https://github.com/romanmurzac/rs-runframe). Not every subchapter changes the project.
+- The practice project is [`rs-runframe`](https://github.com/romanmurzac/rs-runframe). A subchapter that can add something to the project produces at least one version tag. A subchapter can produce several tags when one lesson needs more than one checkpoint. A skip is an exception, used only when the subchapter cannot introduce anything new to the project.
 
 ## Chapter index
 
@@ -42,7 +42,7 @@ Learning outcomes are defined at chapter level only.
 - Create, build, test, and document a Cargo package.
 - Use the standard local development tools and workflow.
 
-**Project note:** Chapter 00 produces `rs-runframe` `v0.8.0`, a clean initialized runnable workspace. Chapter 01 starts from that tag.
+**Project note:** Chapter 00 starts from the untagged repository. Each subchapter produces `v0.1.0` through `v0.8.0`. 00.08 produces `v0.8.0`, a clean initialized runnable workspace. Chapter 01 starts from that tag.
 
 | ID | Subchapter | Scope |
 |---|---|---|
@@ -67,6 +67,8 @@ Learning outcomes are defined at chapter level only.
 - Use variables, types, operators, control flow, and functions correctly.
 - Work with strings, collections, and modules at an introductory level.
 - Decompose a small Rust program into crates and modules.
+
+**Project note:** Chapter 01 starts from `v0.8.0`. Each subchapter produces `v1.1.0` through `v1.12.0`. 01.12 produces `v1.12.0`. Chapter 02 starts from that tag.
 
 | ID | Subchapter | Scope |
 |---|---|---|
@@ -381,4 +383,4 @@ Notable cross-chapter boundaries:
 - Chapter 07 covers unsafe Rust and FFI. Chapter 10 covers soundness and runtime internals.
 - Chapter 09 applies engineering practice to everything built before it.
 
-Project version tags are recorded in each chapter's `project-mapping.md` when that chapter is authored. A missing tag means the subchapter does not change `rs-runframe`.
+Project version tags are recorded in each chapter's `project-mapping.md`. A subchapter that changes `rs-runframe` produces at least one version tag, and it can produce several tags. A skip is recorded only when the subchapter cannot introduce a project change.
