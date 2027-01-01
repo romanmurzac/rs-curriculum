@@ -1,58 +1,57 @@
 # 00.03 - Implementation
 
-This file is the Implementation step for [00.03 Cargo](README.md). Study [`theory.md`](theory.md) and [`examples/`](examples/) first. Complete the 00.02 toolchain setup before this step.
+This file is the Implementation step for [00.03 Cargo](README.md). Study [`theory.md`](theory.md), [`examples/`](examples/), and [`project-explanation.md`](project-explanation.md) first. Complete 00.02 before this step.
 
 ## Objective and expected behavior
 
-`rs-runframe` becomes a small runnable Cargo workspace. Cargo can build and run a binary from that workspace. The repository remains a clean engineering codebase.
+`rs-runframe` becomes a small runnable Cargo package. Cargo can build and run a binary. The repository is tagged `v0.3.0`.
 
 ## Functional requirements
 
-- Work in the existing `rs-runframe` repository: [https://github.com/romanmurzac/rs-runframe](https://github.com/romanmurzac/rs-runframe).
-- Keep the existing `README.md`, `LICENSE`, and `.gitignore`.
-- Initialize a Cargo workspace that is small and runnable.
-- Give the workspace at least one package that produces a binary Cargo can run.
-- Use Cargo to create or initialize that package. `cargo new` and `cargo init` are the tools from 00.03.
-- Commit `Cargo.lock` with the workspace.
-- Confirm that `cargo build` and `cargo run` succeed from the workspace.
-
-Do not create the full later crate tree. One runnable package is enough at this baseline.
+- Start from tag `v0.2.0`.
+- Keep the existing `README.md`, `LICENSE`, `.gitignore`, and `rust-toolchain.toml`.
+- Initialize a Cargo package that produces a binary Cargo can run.
+- Use Cargo to create or initialize that package.
+- Commit `Cargo.lock` with the package.
+- Confirm that `cargo build` and `cargo run` succeed.
+- Commit the package and create tag `v0.3.0`.
+- Submit `v0.3.0` to the remote.
+- Keep the baseline to one runnable package.
 
 ## Technical constraints
 
-- Use Cargo, not a hand-written `rustc` invocation, as the project build entry point.
+- Use Cargo as the project build entry point.
 - Keep package metadata in `Cargo.toml`.
 - Use a current stable edition. `cargo new` currently writes `edition = "2024"`.
 - Apply packages, crates, manifests, lock files, `cargo build`, and `cargo run` from 00.03.
-- Keep source under the conventional Cargo layout. Layout details continue in 00.04.
+- Keep source under the conventional Cargo layout.
 
 ## Quality requirements, tests, and validation
 
-Validate the initialized workspace with:
+Validate the initialized package with:
 
 - `cargo build`
 - `cargo run`
+- `git tag`
 
-The build writes artifacts under `target/`. The run starts the workspace binary and exits successfully.
+The run starts the package binary and exits successfully.
 
 ## Acceptance criteria
 
-- The repository contains a Cargo workspace and at least one runnable package.
-- `cargo build` succeeds.
-- `cargo run` starts the binary and exits successfully.
+- The repository contains a runnable Cargo package.
+- `cargo build` and `cargo run` succeed.
 - `Cargo.lock` is present.
-- Existing license and ignore files remain.
-- The repository still contains no tutorial comments and no curriculum explanations.
+- The toolchain pin from 00.02 remains.
+- Tag `v0.3.0` exists and is submitted to the remote.
 
 ## Starting tag and expected resulting tag
 
 - Project repository: [https://github.com/romanmurzac/rs-runframe](https://github.com/romanmurzac/rs-runframe)
-- Starting tag: none. Start from the untagged repository after the 00.02 toolchain is installed.
-- Expected resulting tag: none. This step changes the working tree. `v0.8.0` is created in 00.08.
+- Starting tag: `v0.2.0`
+- Expected resulting tag: `v0.3.0`
 
 ## Restrictions
 
 - The learner chooses package names and the first binary message.
-- Do not copy a generated `Cargo.toml` or `src/main.rs` from these instructions. These instructions contain no solution files.
-- Do not add the later `rs-runframe` crate tree.
-- Do not create `v0.8.0` yet.
+- These instructions state the required result. The learner writes `Cargo.toml` and the source files.
+- This step ends at one runnable package and tag `v0.3.0`.
