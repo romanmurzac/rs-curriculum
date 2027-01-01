@@ -19,15 +19,17 @@ The project repository stays a clean engineering codebase. It contains no tutori
 
 ## When the project is involved
 
-Not every subchapter changes `rs-runframe`.
+A subchapter that can add something to `rs-runframe` changes the project and produces at least one project version. A subchapter produces several tags when one lesson needs more than one checkpoint.
 
-A subchapter uses project files only when they apply:
+A skip is an exception. A subchapter skips project work only when it cannot introduce anything new to the project. The mapping records that skip. Skip is not the default.
 
-- `project-explanation.md` explains existing project code.
-- `project-implementation.md` tells the learner what to change.
-- `project-mapping.md` in the chapter records whether each subchapter changes the project.
+Each project-changing subchapter uses:
 
-If a subchapter has no project impact, those files are omitted and the skip is recorded in `project-mapping.md`.
+- `project-explanation.md` to explain existing project code, starting after the first project version exists.
+- `project-implementation.md` to tell the learner what to change.
+- `project-mapping.md` in the chapter to record the starting tag and resulting tag or tags.
+
+The first project step creates the first tagged repository state. Later steps continue from the previous tag. A step can be small. It still belongs to the project and still produces a tag.
 
 ## What an implementation task references
 
@@ -35,7 +37,7 @@ Every `project-implementation.md` identifies:
 
 - The project repository: `https://github.com/romanmurzac/rs-runframe`
 - The required starting tag
-- The expected resulting tag
+- The expected resulting tag or tags
 - The relevant project components
 - The acceptance criteria
 
@@ -57,14 +59,14 @@ The resulting tag is a reference outcome. It is not a shortcut around implementa
 Curriculum progression and project tags are managed separately and mapped explicitly.
 
 - `CURRICULUM.md` defines what is taught.
-- Chapter `project-mapping.md` records which subchapters change `rs-runframe` and which tags apply.
+- Chapter `project-mapping.md` records which subchapters change `rs-runframe`, which tags apply, and any recorded skip.
 - `project-explanation.md` links to the tagged source it explains.
-- `project-implementation.md` names the starting tag and the expected resulting tag.
+- `project-implementation.md` names the starting tag and the expected resulting tag or tags.
 
-A missing resulting tag means the subchapter does not change the project.
+A project-changing subchapter records at least one resulting tag. A skipped subchapter records the skip.
 
 ## Starting point
 
-Chapter 00 begins from the untagged `rs-runframe` repository. Its setup work produces `v0.8.0`, a clean initialized runnable project.
+Chapter 00 begins from the untagged `rs-runframe` repository. Each Chapter 00 subchapter produces a `v0.x.0` tag. 00.08 produces `v0.8.0`, a clean initialized runnable project.
 
-Later chapters continue from the latest project state produced by earlier implementation work. Chapter 01 starts from `v0.8.0`. The exact tags are recorded when each chapter is authored.
+Later chapters continue from the latest project state produced by earlier implementation work. Chapter 01 starts from `v0.8.0` and produces `v1.1.0` through `v1.12.0`. The exact tags are recorded when each chapter is authored.
