@@ -1,24 +1,24 @@
 # Chapter 04 - Project mapping
 
-This file records whether each Chapter 04 subchapter changes [`rs-runframe`](https://github.com/romanmurzac/rs-runframe).
+This file records how each Chapter 04 subchapter changes [`rs-runframe`](https://github.com/romanmurzac/rs-runframe).
 
-Chapter 04 starts from `v0.8.0`. A `v4.x.x` tag is created only when a Chapter 04 subchapter changes the project.
+Chapter 04 starts from the latest Chapter 03 tag. A subchapter that can add something to the project produces at least one `v4.x.x` tag. A skip is recorded only when the subchapter cannot introduce a project change.
 
 This file does not contain implementation instructions.
 
 | ID | Subchapter | Project change | Starting tag | Resulting tag |
 |---|---|---|---|---|
-| 04.01 | Collections in depth | Skipped | - | - |
-| 04.02 | Iterators | Skipped | - | - |
-| 04.03 | Closures | Skipped | - | - |
-| 04.04 | Functional patterns | Skipped | - | - |
-| 04.05 | Smart pointers in depth | Skipped | - | - |
-| 04.06 | Interior mutability | Skipped | - | - |
-| 04.07 | Deref and Drop | Skipped | - | - |
-| 04.08 | Modules and packages | Skipped | - | - |
-| 04.09 | Macros introduction | Skipped | - | - |
-| 04.10 | Attributes | Skipped | - | - |
-| 04.11 | Standard library essentials | Skipped | - | - |
-| 04.12 | Idiomatic Rust | Skipped | - | - |
+| 04.01 | Collections in depth | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.02 | Iterators | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.03 | Closures | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.04 | Functional patterns | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.05 | Smart pointers in depth | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.06 | Interior mutability | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.07 | Deref and Drop | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.08 | Modules and packages | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.09 | Macros introduction | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.10 | Attributes | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.11 | Standard library essentials | Recorded when authored | Recorded when authored | Recorded when authored |
+| 04.12 | Idiomatic Rust | Recorded when authored | Recorded when authored | Recorded when authored |
 
-Chapter 04 currently keeps `v0.8.0` as the project baseline. A subchapter receives a resulting tag only when its authored implementation work changes `rs-runframe`.
+Chapter 04 starts from the latest Chapter 03 tag. Exact resulting tags are recorded when each subchapter is authored.
