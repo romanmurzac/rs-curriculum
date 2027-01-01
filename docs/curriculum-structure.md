@@ -4,7 +4,7 @@ This document defines the directory layout and file templates used throughout `r
 
 Chapter sequence, learning outcomes, and subchapter scope live in [CURRICULUM.md](../CURRICULUM.md). How the learner studies that material is defined in [learning-methodology.md](learning-methodology.md).
 
-Every chapter and every subchapter uses the same template. The only allowed variation is whether the optional project files exist.
+Every chapter and every subchapter uses the same template. Allowed variation is whether project files exist: the first project version has no earlier tagged source, and a recorded skip has no implementation file.
 
 ## Repository layout
 
@@ -76,14 +76,13 @@ It does not restate chapter outcomes, subchapter scope, or theory.
 
 ### Chapter `project-mapping.md`
 
-This file records, for every subchapter in the chapter, whether `rs-runframe` changes.
+This file records, for every subchapter in the chapter, how `rs-runframe` changes, or the recorded skip.
 
 For each subchapter it states:
 
 - The subchapter ID and title
-- Whether the project changes
-- The exact starting tag and resulting tag, when the project changes
-- That the subchapter is skipped for project work, when it does not change the project
+- The project change, or the skip and its reason
+- The exact starting tag and resulting tag or tags
 
 This file does not contain implementation instructions.
 
@@ -103,9 +102,9 @@ Every subchapter directory follows this shape:
 
 Required files are `README.md`, `theory.md`, `examples/`, and `references.md`.
 
-`project-explanation.md` is created only when existing `rs-runframe` code should be explained.
+`project-implementation.md` is required when the subchapter changes the project. A recorded skip has no implementation file.
 
-`project-implementation.md` is created only when the learner must change the project.
+`project-explanation.md` is required once a previous project version exists and the current subchapter changes the project. The first project-changing subchapter has no earlier tagged source, so that file starts with the next project-changing subchapter.
 
 Empty placeholder project files are not created.
 
@@ -115,8 +114,8 @@ A subchapter README lists the files in that subchapter and the order in which to
 
 1. `theory.md`
 2. `examples/`
-3. `project-explanation.md`, when present
-4. `project-implementation.md`, when present
+3. `project-explanation.md`, when a previous project version exists and this subchapter changes the project
+4. `project-implementation.md`, when this subchapter changes the project
 5. `references.md`
 
 It does not restate theory or curriculum scope.
@@ -128,7 +127,7 @@ There is one `theory.md` per subchapter, with concept-level sections inside it. 
 Every `theory.md` uses this section order. A section may be omitted only when it genuinely does not apply.
 
 1. Introduction: what the concept is and why Rust needs it
-2. Core theory: language mechanics
+2. Core theory: language mechanics, with a full explanation of each new notion
 3. Syntax and semantics: how it works, including compiler behavior
 4. Code examples: pointers into `examples/`, with explanations
 5. Common mistakes: typical misunderstandings and compiler errors
@@ -163,7 +162,7 @@ Source selection follows [references-policy.md](references-policy.md).
 
 ### `project-explanation.md`
 
-When present, this file is the Explanations step. It uses this section order:
+When the subchapter changes the project and a previous project version exists, this file is the Explanations step. It uses this section order:
 
 1. Project context
 2. Design decision
@@ -177,14 +176,14 @@ Link to the tagged source. Do not copy the implementation into `rs-curriculum`.
 
 ### `project-implementation.md`
 
-When present, this file is the Implementation step. It uses this section order:
+When the subchapter changes the project, this file is the Implementation step. It uses this section order:
 
 1. Objective and expected behavior
 2. Functional requirements
 3. Technical constraints, including the Rust concepts that must be applied
 4. Quality requirements, tests, and validation
 5. Acceptance criteria
-6. Starting tag and expected resulting tag
+6. Starting tag and expected resulting tag or tags
 7. Restrictions: learner chooses names; no solution code, signatures, or prescribed internal design unless an interface is already part of the public contract
 
 Instructions describe responsibilities and behavior. The learner writes the code.
