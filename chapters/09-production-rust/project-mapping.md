@@ -1,28 +1,28 @@
 # Chapter 09 - Project mapping
 
-This file records whether each Chapter 09 subchapter changes [`rs-runframe`](https://github.com/romanmurzac/rs-runframe).
+This file records how each Chapter 09 subchapter changes [`rs-runframe`](https://github.com/romanmurzac/rs-runframe).
 
-Chapter 09 starts from `v0.8.0`. A `v9.x.x` tag is created only when a Chapter 09 subchapter changes the project.
+Chapter 09 starts from the latest Chapter 08 tag. A subchapter that can add something to the project produces at least one `v9.x.x` tag. A skip is recorded only when the subchapter cannot introduce a project change.
 
 This file does not contain implementation instructions.
 
 | ID | Subchapter | Project change | Starting tag | Resulting tag |
 |---|---|---|---|---|
-| 09.01 | Testing fundamentals | Skipped | - | - |
-| 09.02 | Testing in depth | Skipped | - | - |
-| 09.03 | Test architecture | Skipped | - | - |
-| 09.04 | Benchmarking | Skipped | - | - |
-| 09.05 | Profiling | Skipped | - | - |
-| 09.06 | Observability | Skipped | - | - |
-| 09.07 | Configuration management | Skipped | - | - |
-| 09.08 | Security | Skipped | - | - |
-| 09.09 | Dependency management | Skipped | - | - |
-| 09.10 | CI/CD | Skipped | - | - |
-| 09.11 | Documentation | Skipped | - | - |
-| 09.12 | Compatibility | Skipped | - | - |
-| 09.13 | Performance engineering | Skipped | - | - |
-| 09.14 | Production operations | Skipped | - | - |
-| 09.15 | Cross-platform delivery | Skipped | - | - |
-| 09.16 | Publishing crates | Skipped | - | - |
+| 09.01 | Testing fundamentals | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.02 | Testing in depth | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.03 | Test architecture | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.04 | Benchmarking | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.05 | Profiling | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.06 | Observability | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.07 | Configuration management | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.08 | Security | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.09 | Dependency management | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.10 | CI/CD | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.11 | Documentation | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.12 | Compatibility | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.13 | Performance engineering | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.14 | Production operations | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.15 | Cross-platform delivery | Recorded when authored | Recorded when authored | Recorded when authored |
+| 09.16 | Publishing crates | Recorded when authored | Recorded when authored | Recorded when authored |
 
-Chapter 09 currently keeps `v0.8.0` as the project baseline. A subchapter receives a resulting tag only when its authored implementation work changes `rs-runframe`.
+Chapter 09 starts from the latest Chapter 08 tag. Exact resulting tags are recorded when each subchapter is authored.
