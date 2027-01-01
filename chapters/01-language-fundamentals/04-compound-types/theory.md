@@ -12,7 +12,9 @@ Chapter 01.03 treated `42` and `'R'` as single values. This subchapter explains 
 
 ### Tuples
 
-A tuple is a fixed-length group of values. Each position can have its own type. A tuple of three fields is a different type from a tuple of two fields. The types `(i32, f64)` and `(f64, i32)` are also different, because field order is part of the type.
+A tuple is a fixed-length group of values. Each position can have its own type. The language needs tuples so a small group of related values with different types can travel as one value. A small program binds an identifier, a ratio, and a status flag as one tuple and then reads each field. The compiler checks the arity, the field types, and every field index.
+
+A tuple of three fields is a different type from a tuple of two fields. The types `(i32, f64)` and `(f64, i32)` are also different, because field order is part of the type.
 
 ```rust
 let record: (u32, f64, bool) = (42, 2.5, true);
@@ -26,28 +28,28 @@ let ratio = record.1;
 let ready = record.2;
 ```
 
-A tuple index is a decimal literal with no leading zeros, underscores, or suffix. `record.0` is a valid tuple index. `record.01` and `record.0i32` are invalid tuple indexes. An index that names a field outside the tuple is a compile-time error, `E0609`.
+A tuple index is a decimal literal with no leading zeros, underscores, or suffix. `record.0` is a valid tuple index. `record.01` and `record.0i32` are invalid tuple indexes. An index that names a field outside the tuple is a compile-time error, `E0609`. A reader who writes `record.3` on a three-field tuple should expect `E0609`. A reader who writes `record[0]` should expect a compile-time error, because tuple fields use dotted numbers and arrays use square brackets.
 
-A one-element tuple needs a trailing comma. `(5u32,)` has type `(u32,)`. `(5u32)` is the integer `5` inside parentheses.
+A one-element tuple needs a trailing comma. `(5u32,)` has type `(u32,)`. `(5u32)` is the integer `5` inside parentheses. A reader who drops the trailing comma should expect the type to be the inner scalar.
 
-The tuple with no fields is the unit type, written `()`. Its one value is also called unit. Expressions that have no other result produce unit.
+The tuple with no fields is the unit type, written `()`. Its one value is also called unit. Expressions that have no other result produce unit, as introduced in 01.01.
 
 Tuple types are structural. Two tuple types are the same type when their field types match position by position. Tuple structs, taught later, are a nominal form of the same idea: each named type is distinct even when its fields match.
 
-Tuples implement `Debug` up to twelve fields. A tuple with thirteen or more fields lacks that `Debug` implementation, so `{:?}` does not print it.
+Tuples implement `Debug` up to twelve fields. A tuple with thirteen or more fields lacks that `Debug` implementation, so `{:?}` does not print it. A reader who formats a thirteen-field tuple with `{:?}` should expect a compile-time error.
 
 Pattern syntax such as `let (id, ratio, ready) = record;` also binds tuple fields. That destructuring form is a pattern. Patterns are taught in 01.09. Field access is already available in this subchapter.
 
 ### Arrays
 
-An array is a fixed-length sequence of one element type. The array type is written `[T; N]`. `T` is the element type. `N` is a constant expression of type `usize` that gives the length. That length is part of the type. `[i32; 3]` and `[i32; 4]` are different types.
+An array is a fixed-length sequence of one element type. The array type is written `[T; N]`. `T` is the element type. `N` is a constant expression of type `usize` that gives the length. That length is part of the type. `[i32; 3]` and `[i32; 4]` are different types. The language needs arrays so a sequence of one type can have a compile-time length. A small program binds five counts and reads the first element. The compiler checks that every element has type `T` and that the number of listed elements matches `N`.
 
 ```rust
 let counts: [u32; 5] = [1, 2, 3, 4, 5];
 let zeros = [0u8; 8];
 ```
 
-The first form lists every element. The second form, `[value; N]`, repeats one value `N` times. When `N` is greater than `1`, the repeated value must have a type that implements `Copy`, or the repeated expression must be a constant. Primitive values from 01.03 implement `Copy`, so `[0u8; 8]` is valid.
+The first form lists every element. The second form, `[value; N]`, repeats one value `N` times. When `N` is greater than `1`, the repeated value must have a type that implements `Copy`, or the repeated expression must be a constant. Primitive values from 01.03 implement `Copy`, so `[0u8; 8]` is valid. A reader who lists a different number of elements than `N` should expect `E0308`. A reader who mixes element types, such as `[1, 2, "x"]`, should expect a type mismatch.
 
 Every array element is initialized. An array with length `0` is allowed: `[u32; 0]` is an empty array.
 
@@ -67,9 +69,9 @@ let mut counts = [1, 2, 3];
 counts[1] = 9;
 ```
 
-Indexing is bounds-checked. A constant index that the compiler can prove is outside the array is rejected. `let a = [1, 2, 3]; a[3]` fails to compile. The `unconditional_panic` lint denies that case. An index known only at runtime is checked when the program runs. An index equal to or greater than the length panics.
+Indexing is bounds-checked. A constant index that the compiler can prove is outside the array is rejected. `let a = [1, 2, 3]; a[3]` fails to compile. The `unconditional_panic` lint denies that case. An index known only at runtime is checked when the program runs. An index equal to or greater than the length panics. A reader who treats a proven out-of-range constant index as a later runtime panic should expect a compile-time failure from `unconditional_panic`. A reader who indexes with a runtime value equal to the length should expect a panic.
 
-`get` performs the same lookup and returns `Option`. A valid index produces `Some` of a reference to the element. An invalid index produces `None`. `get` also accepts a range and then returns `Some` of the matching subslice, or `None` when the range is outside the sequence.
+`get` performs the same lookup and returns `Option`. A valid index produces `Some` of a reference to the element. An invalid index produces `None`. `get` also accepts a range and then returns `Some` of the matching subslice, or `None` when the range is outside the sequence. A small program uses `get` when a missing index is a normal case. Out-of-range `[]` panics. A reader who uses `[]` for a possibly missing index should expect a panic when the index is outside the array.
 
 An array of size `N` coerces to a slice of the same element type. Most methods used with arrays, including `len`, `get`, `first`, and `split_at`, come from the slice type.
 
@@ -77,7 +79,7 @@ An array of size `N` coerces to a slice of the same element type. Most methods u
 
 ### Slices
 
-A slice is a dynamically sized view of a contiguous sequence of type `[T]`. The length of a slice is known at runtime and is stored with the view. `[T]` itself has no compile-time size, so a program uses a slice through a pointer type:
+A slice is a dynamically sized view of a contiguous sequence of type `[T]`. The length of a slice is known at runtime and is stored with the view. `[T]` itself has no compile-time size, so a program uses a slice through a pointer type. The language needs slices so a program can inspect part of a sequence without copying the elements into a second storage type. A small program borrows a middle window of an array and reads those elements.
 
 - `&[T]` is a shared slice. It borrows the elements it views.
 - `&mut [T]` is a mutable slice. It can change the elements it views.
@@ -92,11 +94,11 @@ let middle = &counts[1..3];
 
 `middle` has type `&[i32]` and contains the elements `2` and `3`. The half-open range `1..3` starts at index `1` and stops before index `3`. `&counts[..]` views the whole array.
 
-A slice stores a pointer to the first viewed element and a length. The source sequence keeps ownership of those elements. Changing or dropping the source sequence while the slice is still in use is rejected by the borrow checker. Those rules are taught in Chapter 02. The type fact that matters now is that a slice is a view, with a start and a length, into sequence data that already exists.
+A slice stores a pointer to the first viewed element and a length. The source sequence keeps ownership of those elements. Changing or dropping the source sequence while the slice is still in use is rejected by the borrow checker. Those rules are taught in Chapter 02. The type fact that matters now is that a slice is a view, with a start and a length, into sequence data that already exists. A reader who keeps a slice and then changes the source array should expect a borrow-checker rejection.
 
 Slice indexing uses the same `usize` indexes and range forms as array indexing. An out-of-range index or range panics at runtime. `slice.get(index)` returns `None` when the index is missing, and `Some` of a reference when the index is valid.
 
-Empty slices are valid. `&counts[0..0]`, `&counts[3..3]`, and `&[]` are empty slices of the corresponding element type. A range is valid when its start is less than or equal to its end, and both ends lie within `0..=len`. A start greater than the length, or an end past the length, is out of range. A range whose start is greater than its end panics.
+Empty slices are valid. `&counts[0..0]`, `&counts[3..3]`, and `&[]` are empty slices of the corresponding element type. A range is valid when its start is less than or equal to its end, and both ends lie within `0..=len`. A start greater than the length, or an end past the length, is out of range. A range whose start is greater than its end panics. A reader who writes `&a[2..1]` should expect a panic. A reader who writes `&a[0..=a.len()]` should expect an out-of-range panic, because the last valid inclusive end is `a.len() - 1`. The half-open form `&a[0..a.len()]` views the whole sequence.
 
 A mutable slice can change the viewed elements:
 
@@ -110,11 +112,13 @@ After that assignment, `counts` is `[1, 9, 3, 4]`. The mutable borrow of `middle
 
 Arrays coerce to slices. A function or binding that expects `&[T]` can receive `&array` or a sliced range of that array.
 
-String slices have type `&str`. They are views into UTF-8 text and follow extra boundary rules. String slices are taught in 01.05. This subchapter uses array slices of numeric or other non-text element types.
+String slices have type `&str`. They are views into UTF-8 text and follow extra boundary rules. String slices are taught in 01.05. This subchapter uses array slices of numeric or other non-text element types. A reader who treats `&str` as an ordinary `&[T]` should expect the UTF-8 boundary rules of 01.05.
 
 ### Ranges and range types
 
-Range syntax constructs a range value. Each form produces a specific range type:
+Range syntax constructs a range value. A range is a span with a start, an end, or both. The language needs ranges so a program can name a window of positions and so slicing and later iteration share one syntax. A small program writes `1..3` and uses that value, or uses the same syntax to slice an array. The compiler checks that a range value has the type the surrounding code requires.
+
+Each form produces a specific range type:
 
 | Syntax | Type | Meaning |
 |---|---|---|
@@ -132,13 +136,13 @@ let inclusive = 1..=3;
 
 `1..3` is a `Range`. It contains `1` and `2`, and it stops before `3`. `1..=3` is a `RangeInclusive`. It contains `1`, `2`, and `3`. A half-open range is empty when `start >= end`. An inclusive range is empty unless `start <= end`.
 
-`Range` stores public fields `start` and `end`. `RangeInclusive` keeps its fields private. Its bounds are read with `start()` and `end()`. After an inclusive range has been used as an iterator, those methods can return unspecified values. Emptiness is then tested with `is_empty()`.
+`Range` stores public fields `start` and `end`. `RangeInclusive` keeps its fields private. Its bounds are read with `start()` and `end()`. After an inclusive range has been used as an iterator, those methods can return unspecified values. Emptiness is then tested with `is_empty()`. A reader who writes `inclusive.start` should expect `E0616` and a diagnostic that points at `start()` or `end()`.
 
 The documented public path of the half-open type is `std::ops::Range`. The same type is also available as `std::range::legacy::Range`. Range syntax on current stable Rust constructs these legacy types.
 
-A second set of range types lives in `std::range`. `std::range::Range` has the same half-open meaning, public `start` and `end` fields, and can be `Copy` when its bound type is `Copy`. It is constructed explicitly, for example `std::range::Range::from(1..3)` or `(1..3).into()`. The syntax `1..3` produces `std::ops::Range`. Assigning `1..3` to a binding annotated as `std::range::Range<i32>` is a type mismatch, `E0308`. The replacement types are intended to become the types of range syntax in a future edition. Current stable syntax still produces the legacy types.
+A second set of range types lives in `std::range`. `std::range::Range` has the same half-open meaning, public `start` and `end` fields, and can be `Copy` when its bound type is `Copy`. It is constructed explicitly, for example `std::range::Range::from(1..3)` or `(1..3).into()`. The syntax `1..3` produces `std::ops::Range`. Assigning `1..3` to a binding annotated as `std::range::Range<i32>` is a type mismatch, `E0308`. The replacement types are intended to become the types of range syntax in a future edition. Current stable syntax still produces the legacy types. A reader who annotates `let r: std::range::Range<i32> = 1..3;` should expect `E0308`.
 
-Legacy `Range` implements `Iterator` and omits `Copy`. Assigning one `Range` binding to another moves the value. Using the first binding after that move is `E0382`. `std::range::Range<i32>` is `Copy`, so the original binding remains usable after assignment. Ownership and `Copy` are taught in Chapter 02. The range fact that matters now is that the type produced by `..` and the type in `std::range` are distinct types with different `Copy` behavior.
+Legacy `Range` implements `Iterator` and omits `Copy`. Assigning one `Range` binding to another moves the value. Using the first binding after that move is `E0382`. `std::range::Range<i32>` is `Copy`, so the original binding remains usable after assignment. Ownership and `Copy` are taught in Chapter 02. The range fact that matters now is that the type produced by `..` and the type in `std::range` are distinct types with different `Copy` behavior. A reader who uses a legacy `Range` after moving it should expect `E0382`.
 
 Ranges index arrays and slices. `counts[1..3]` is a subslice of elements. `counts[1..=3]` includes the element at index `3`. `counts[1..]` starts at `1` and continues through the last element. `counts[..3]` starts at `0` and stops before `3`. `counts[..]` is the whole sequence.
 
@@ -208,7 +212,7 @@ Compound types show up in ordinary program data:
 - `len`, `get`, `first`, and `split_at` inspect a sequence without inventing a second storage type.
 - A missing index is handled with `get` when absence is expected, and with a bounds check before `[]` when the index is required to be valid.
 
-`rs-runframe` will keep batches of records, measure how many items a buffer holds, and select a contiguous window of those items. Those values need an explicit grouping type, an explicit length, and a range that stays inside that length.
+`rs-runframe` groups the startup values in a tuple or an array in 01.04 and prints values taken from that group. The name and number from 01.02 and 01.03 remain. Those values need an explicit grouping type, an explicit length, and a range that stays inside that length. That step produces tag `v1.4.0`.
 
 ## Summary
 

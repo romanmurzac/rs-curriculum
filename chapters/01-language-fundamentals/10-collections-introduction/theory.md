@@ -12,20 +12,44 @@ Chapter 01.04 kept a batch in `[u32; 4]`. This subchapter keeps a batch whose le
 
 ### Collections and the heap
 
-An array `[T; N]` has a length that is part of the type. A `Vec<T>` stores the same element type in a growable buffer. A slice `&[T]` views elements that already exist. A collection owns its elements and can change length after it is created.
+An array `[T; N]` has a length that is part of the type. A `Vec<T>` stores the same element type in a growable buffer. A slice `&[T]` views elements that already exist. A collection owns its elements and can change length after it is created. The language needs collections because many programs learn their length while they run: names arrive, records are accepted, and a batch grows.
 
-The standard library also provides maps and sets. `HashMap<K, V>` finds a value by key. `HashSet<T>` records whether a value is present. Both hash collections require keys or elements that implement `Eq` and `Hash`. Integers, `bool`, `char`, and string types already meet that requirement. Custom key types are taught in Chapter 04.
+The heap is the storage that can grow after the program starts. An array of a known length can live in a fixed place. A collection that may receive more elements keeps those elements in heap storage and updates its length as the program runs.
 
-`Vec` is in the prelude. `HashMap` and `HashSet` live in `std::collections` and need a `use` declaration.
+The standard library also provides maps and sets. `HashMap<K, V>` finds a value by key. `HashSet<T>` records whether a value is present. Both hash collections require keys or elements that implement `Eq` and `Hash`.
+
+`Eq` is the equality trait a hash collection uses to decide whether two keys or two elements are the same value. `Hash` is the trait that turns a key or element into a hash used to find the stored entry. The language needs both traits so that lookup can find a key by hash and then confirm equality. Integers, `bool`, `char`, and string types already implement `Eq` and `Hash`. A small program can use those types as keys or set elements. Custom key types are taught in Chapter 04.
+
+The compiler checks that a key type implements the traits a hash map requires. A reader who later tries a custom type that lacks those traits should expect a compile-time rejection. This introduction stays with keys that already meet the requirement.
+
+`Vec` is in the prelude. `HashMap` and `HashSet` live in `std::collections` and need a `use` declaration. The prelude is the set of names already in scope. A type outside the prelude must be imported or written with its full path.
+
+The compiler checks element types, key types, mutability, and imports. A missing import, an unknown element type, or a `push` on an immutable binding is rejected before the program runs. Runtime indexing of a missing position panics.
+
+### Type parameters on collections
+
+`Vec<T>` is a vector whose elements all have type `T`. `HashMap<K, V>` is a map with key type `K` and value type `V`. `HashSet<T>` is a set of values of type `T`. The language needs these type parameters so that one collection holds one kind of value, and so that the compiler can check every `push`, `insert`, and `get`.
+
+A small program can declare the element type and then store values of that type:
+
+```rust
+let counts: Vec<u32> = vec![10, 20, 30];
+```
+
+Every element of `counts` is a `u32`. `vec![1, true]` is `E0308`, because one element is an integer and the other is a `bool`. A reader who mixes element types should expect `E0308`.
 
 ### Creating a vector
 
-`Vec::new` creates an empty vector. An empty vector needs a known element type. `let v = Vec::new();` with no later use that fixes the type is `E0282`. Write `let v: Vec<i32> = Vec::new();`, or push a value so the compiler can infer the type.
+`Vec::new` creates an empty vector. An empty vector needs a known element type. The compiler needs that type because later `push` calls and later reads must agree on `T`.
+
+`let v = Vec::new();` with no later use that fixes the type is `E0282`. Write `let v: Vec<i32> = Vec::new();`, or push a value so the compiler can infer the type.
 
 ```rust
 let mut records = Vec::new();
 records.push(42);
 ```
+
+Here `push` supplies the element type. After that `push`, `records` is a `Vec` of the type of `42`.
 
 `vec!` creates a vector from a list, or repeats one value:
 
@@ -34,18 +58,22 @@ let counts = vec![10, 20, 30];
 let zeros = vec![0; 3];
 ```
 
-`vec![0; 3]` produces `[0, 0, 0]`. Every element of a vector has the same type. `vec![1, true]` is `E0308`.
+`vec![0; 3]` produces `[0, 0, 0]`. Every element of a vector has the same type.
 
-`Vec::with_capacity(4)` creates an empty vector with room for at least four elements. `len` is the number of stored elements. `capacity` is the allocated room. Length and capacity are different numbers.
+`Vec::with_capacity(4)` creates an empty vector with room for at least four elements. `len` is the number of stored elements. `capacity` is the allocated room. Length and capacity are different numbers. The language keeps both numbers because a vector can reserve room before the elements arrive, and `len` still reports how many elements are stored.
+
+A reader who writes `Vec::new()` with no type and no later `push` should expect `E0282`.
 
 ### Updating a vector
 
-`push` appends one element. The vector must be `mut`. `v.push(4)` on an immutable vector is `E0596`.
+`push` appends one element. The vector must be `mut`, because `push` changes the stored sequence. The language needs mutable access for growth so that an immutable vector cannot change length by accident.
 
 ```rust
 let mut counts = vec![10, 20];
 counts.push(30);
 ```
+
+After this `push`, `counts` holds `[10, 20, 30]`. `v.push(4)` on an immutable vector is `E0596`. A reader who pushes onto an immutable vector should expect `E0596`, which names the immutable binding.
 
 `pop` removes and returns the last element as `Option<T>`. An empty vector returns `None`.
 
@@ -58,11 +86,15 @@ let last = counts.pop();
 
 `clear` removes every element and leaves the vector empty.
 
-### Reading a vector
+### Indexing a vector
 
-Indexing uses a `usize` and yields the element. `&counts[1]` is a reference to that element. A missing index panics at runtime. `vec![1, 2, 3][100]` panics with `index out of bounds: the len is 3 but the index is 100`. An `i32` index is `E0277`.
+Indexing uses a `usize` and yields the element. `&counts[1]` is a reference to that element. The language provides indexing when the program treats a missing position as a defect: the index is required to be valid.
 
-`get` returns `Option<&T>`. A present index is `Some`. A missing index is `None`.
+A missing index panics at runtime. `vec![1, 2, 3][100]` panics with `index out of bounds: the len is 3 but the index is 100`. An `i32` index is `E0277`. The compiler checks the index type. A reader who indexes a vector with `i32` should expect `E0277`. A reader who indexes `vec![1, 2, 3]` at `100` should expect a runtime panic with that bounds message.
+
+### `get` and other vector reads
+
+`get` returns `Option<&T>`. A present index is `Some`. A missing index is `None`. The language needs `get` when absence is an expected result: the program can match `Some` or `None` and continue.
 
 ```rust
 let counts = vec![10, 20, 30];
@@ -89,15 +121,17 @@ for n in &counts {
 }
 ```
 
+`for` was taught in 01.07. Walking a vector by reference is the usual way to read every element and keep the vector.
+
 `for n in &mut counts` visits mutable references. Updating the element uses `*n += 1`. The dereference rules for that `*` are taught in Chapter 02.
 
 A `for` loop over the vector by value can move elements that are not `Copy`. Ownership of that move is taught in Chapter 02. This subchapter iterates with `&` or `&mut`.
 
-Holding `&counts[0]` and then calling `counts.push` is `E0502` when the reference is used afterward. A push can reallocate the buffer. The borrowing rules that explain that error are taught in Chapter 02.
+Holding `&counts[0]` and then calling `counts.push` is `E0502` when the reference is used afterward. A push can reallocate the buffer. The borrowing rules that explain that error are taught in Chapter 02. A reader who keeps an element reference across a `push` and then uses that reference should expect `E0502`.
 
-### Creating and updating a hash map
+### Importing a hash map
 
-A hash map stores one value per unique key. Create one with `HashMap::new` after importing the type:
+A hash map stores one value per unique key. `HashMap` is outside the prelude, so a program imports the type before it can write `HashMap::new`. The language keeps `HashMap` in `std::collections` because maps are used often, and a `use` declaration names that type in the current scope.
 
 ```rust
 use std::collections::HashMap;
@@ -107,15 +141,21 @@ scores.insert(String::from("Blue"), 10);
 scores.insert(String::from("Yellow"), 50);
 ```
 
-`HashMap::new()` without that import is `E0433`. The compiler suggests `use std::collections::HashMap;`.
+`HashMap::new()` without that import is `E0433`. The compiler suggests `use std::collections::HashMap;`. A reader who writes `HashMap::new()` with no import should expect `E0433`.
 
-`insert` adds or replaces a value and returns `Option<V>`. The first insert of `"Blue"` returns `None`. A second insert of `"Blue"` with `25` returns `Some(10)` and leaves the stored value `25`.
+All keys have one type. All values have one type. A map can use `&str` keys, or `String` keys.
 
-All keys have one type. All values have one type. A map can use `&str` keys, or `String` keys. Inserting a `String` key moves that `String` into the map. Using the original binding afterward is `E0382`. Ownership of that move is taught in Chapter 02. This subchapter can insert string literals as keys, or look up a `String` key through `get`.
+### Inserting into a hash map
+
+`insert` adds or replaces a value and returns `Option<V>`. The first insert of `"Blue"` returns `None`. A second insert of `"Blue"` with `25` returns `Some(10)` and leaves the stored value `25`. The language returns the previous value so that a program can see whether the key was new.
+
+Inserting a `String` key moves that `String` into the map. Using the original binding afterward is `E0382`. Ownership of that move is taught in Chapter 02. This subchapter can insert string literals as keys, or look up a `String` key through `get`.
+
+A reader who inserts a `String` key and then uses that `String` should expect `E0382`.
 
 ### Reading a hash map
 
-`get` takes a reference to a key and returns `Option<&V>`. A `HashMap<String, i32>` accepts `get("Blue")` and `get(&team_name)`. A missing key returns `None`.
+`get` takes a reference to a key and returns `Option<&V>`. A `HashMap<String, i32>` accepts `get("Blue")` and `get(&team_name)`. A missing key returns `None`. The language needs `get` when a key may be absent.
 
 ```rust
 match scores.get("Blue") {
@@ -126,15 +166,15 @@ match scores.get("Blue") {
 
 `copied` turns `Option<&i32>` into `Option<i32>`. `contains_key` reports whether the key is present. `remove` deletes a key and returns `Option<V>` of the removed value.
 
-Indexing a hash map with `scores["Blue"]` yields the value. A missing key panics with `no entry found for key`. `get` is the form that returns `Option` when the key may be absent.
+Indexing a hash map with `scores["Blue"]` yields the value. A missing key panics with `no entry found for key`. `get` is the form that returns `Option` when the key may be absent. A reader who writes `scores["Yellow"]` when `"Yellow"` is absent should expect that runtime panic.
 
 `len` and `is_empty` report the number of pairs.
 
-`for (key, value) in &scores` visits each pair. Hash map iteration order is arbitrary. Print a looked-up value, a length, or each pair, and do not depend on a particular order.
+`for (key, value) in &scores` visits each pair. Hash map iteration order is arbitrary. Print a looked-up value, a length, or each pair, and do not depend on a particular order. A reader who compares printed hash-map output against insertion order should expect the printed order to differ from insertion order.
 
 ### Updating a hash map from the current value
 
-`entry` looks up a key and `or_insert` supplies a value when the key is missing. The result is a mutable reference to the stored value:
+`entry` looks up a key and `or_insert` supplies a value when the key is missing. The result is a mutable reference to the stored value. The language needs this form so that a count can be incremented without a separate get-and-insert pair.
 
 ```rust
 let count = counts.entry("daily-load").or_insert(0);
@@ -143,9 +183,11 @@ let count = counts.entry("daily-load").or_insert(0);
 
 The first call inserts `0` and then increments it to `1`. A later call finds the existing value and increments it again. The `Occupied` and `Vacant` entry variants are taught in Chapter 04.
 
+The compiler checks that `entry` is used on a mutable map, and that the inserted value has the map’s value type. A wrong value type is `E0308`.
+
 ### Hash sets
 
-A `HashSet<T>` stores unique values. It is a hash map that keeps only keys. Create one with `HashSet::new` after `use std::collections::HashSet`. Without that import, the compiler reports `E0433`.
+A `HashSet<T>` stores unique values. It is a hash map that keeps only keys. Create one with `HashSet::new` after `use std::collections::HashSet`. Without that import, the compiler reports `E0433`. The language needs a set when the question is membership: has this name already been seen?
 
 ```rust
 use std::collections::HashSet;
@@ -157,6 +199,8 @@ println!("{}", seen.contains("daily-load"));
 ```
 
 The first `insert` returns `true`. The second insert of the same value returns `false` and leaves one copy in the set. `contains` reports presence. `remove` returns `true` when the value was present. `len` and `is_empty` report the size.
+
+A reader who expects a second `insert` of the same value to grow `len` should expect `insert` to return `false` and `len` to stay unchanged.
 
 Set operations such as `union` and `intersection` return iterators. Those iterators are taught in Chapter 04. `BTreeSet` is also taught in Chapter 04.
 
@@ -226,7 +270,7 @@ Collections show up in ordinary program data:
 - A `HashSet` records job names that have already been seen.
 - A function that reads the batch takes `&[u32]` and accepts `&counts` from a `Vec<u32>`.
 
-`rs-runframe` will accept records as they arrive, count work by job, and skip a name that has already been handled. Those steps need a growable sequence, a key-to-value map, and a set of unique names.
+Chapter 01.10 of `rs-runframe` keeps a small list of names or steps. That step produces tag `v1.10.0`. The program uses that list while printing startup information.
 
 ## Summary
 
