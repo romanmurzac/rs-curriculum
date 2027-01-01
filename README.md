@@ -8,7 +8,7 @@ This repository is a structured, self-paced curriculum for developing profession
 
 The curriculum combines in-depth theoretical explanations, practical Rust examples, and continuous application of the acquired knowledge in a substantial software project.
 
-The learner progressively builds a real application and applies each relevant language concept and engineering practice along the way.
+The learner progressively builds a real application and applies each language concept and engineering practice along the way.
 
 The goal is to understand Rust deeply enough to design, implement, maintain, and evolve reliable and efficient software.
 
@@ -41,12 +41,12 @@ Each subchapter follows the same order:
 
 1. **Theory** - Rust concepts, semantics, compiler behavior, constraints, and why the language works this way.
 2. **Examples** - Focused, independent programs that demonstrate the concepts without requiring the main project first.
-3. **Explanations** - Where relevant, an explanation of how those concepts appear in existing project code, including design decisions and trade-offs.
-4. **Implementation** - Where relevant, instructions for the learner to implement the corresponding project work independently.
+3. **Explanations** - An explanation of how those concepts appear in existing project code, including design decisions and trade-offs. The first project version has no earlier tagged source.
+4. **Implementation** - Instructions for the learner to implement the corresponding project work independently.
 
 Project instructions define expected behavior, requirements, constraints, and acceptance criteria. The learner writes the code.
 
-Not every theoretical topic requires a corresponding project change. Further detail lives in the methodology and curriculum-structure documents under `docs/`.
+A subchapter that can add something to the project produces at least one version tag. The change can be small. A subchapter can produce several tags when one lesson needs more than one checkpoint. A skip is an exception, used only when the subchapter cannot introduce anything new to the project. Further detail lives in the methodology and curriculum-structure documents under `docs/`.
 
 ## The practical project
 
@@ -54,7 +54,7 @@ The curriculum is accompanied by a separate software project: [`rs-runframe`](ht
 
 The project is designed to support the definition, execution, orchestration, and monitoring of workloads across different data sources, processing engines, and destinations.
 
-Its scope includes data processing, computation, integrations, and other executable tasks. The project evolves progressively alongside the curriculum. Each meaningful implementation milestone is associated with a version tag that the learning material can reference.
+Its scope includes data processing, computation, integrations, and other executable tasks. The project evolves progressively alongside the curriculum. A project-changing subchapter produces at least one version tag that the learning material can reference.
 
 The two repositories have separate responsibilities:
 
@@ -102,8 +102,8 @@ The repository separates the curriculum definition, learning methodology, projec
 1. Follow the chapters in their intended order.
 2. Study the theoretical material before moving to practical application.
 3. Run and experiment with the provided examples.
-4. Read the relevant project explanations, when present.
-5. Implement the assigned project changes independently, when present.
+4. Read the project explanations when a previous project version exists and the subchapter changes the project.
+5. Implement the assigned project changes independently when the mapping assigns them.
 6. Struggle to make it work, then make it work.
 7. Validate the implementation against the specified requirements and acceptance criteria.
 8. Continue to the next topic once the concepts are understood and the applicable project work is complete.
